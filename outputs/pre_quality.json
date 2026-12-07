@@ -1,0 +1,69 @@
+{
+  "cdc": {
+    "rows": 2957,
+    "sha256": "791a7ad54db2655acc975c876e04f53251db315f53a9b422180ed52b28ac42ca",
+    "accuracy": {
+      "invalid_value_counts": {},
+      "limitation": "Range/format checks only. Compare values with source publications before claiming accuracy."
+    },
+    "completeness": {
+      "missing_counts": {
+        "mental_distress_pct": 1
+      },
+      "source_at_least_100_rows": true
+    },
+    "timeliness": {
+      "reference_period_counts": {
+        "(2023, 2023)": 2957
+      },
+      "limitation": "Historical coverage; publication and retrieval dates require source provenance."
+    },
+    "consistency": {
+      "duplicate_fips": []
+    }
+  },
+  "bls": {
+    "rows": 3221,
+    "sha256": "774cfbb4f7a02695f7427614d9ee280a1c94b0b9f3717720ef8517c7da225343",
+    "accuracy": {
+      "invalid_value_counts": {},
+      "limitation": "Range/format checks only. Compare values with source publications before claiming accuracy."
+    },
+    "completeness": {
+      "missing_counts": {},
+      "source_at_least_100_rows": true
+    },
+    "timeliness": {
+      "reference_period_counts": {
+        "(2023, 2023)": 3221
+      },
+      "limitation": "Historical coverage; publication and retrieval dates require source provenance."
+    },
+    "consistency": {
+      "duplicate_fips": []
+    }
+  },
+  "acs": {
+    "rows": 3222,
+    "sha256": "3db762ca2ae1b439b7e0e523ea6043863d444edddc8a34355d0b1cfb740219e0",
+    "accuracy": {
+      "invalid_value_counts": {},
+      "limitation": "Range/format checks only. Compare values with source publications before claiming accuracy."
+    },
+    "completeness": {
+      "missing_counts": {
+        "median_household_income": 2
+      },
+      "source_at_least_100_rows": true
+    },
+    "timeliness": {
+      "reference_period_counts": {
+        "(2019, 2023)": 3222
+      },
+      "limitation": "Historical coverage; publication and retrieval dates require source provenance."
+    },
+    "consistency": {
+      "duplicate_fips": []
+    }
+  }
+}

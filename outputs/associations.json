@@ -1,0 +1,13 @@
+{
+  "n_counties": 2953,
+  "method": "Unweighted Pearson correlation; shared complete-case sample",
+  "pearson_r": {
+    "unemployment_pct": 0.3967195578394564,
+    "median_household_income": -0.669714132594262,
+    "bachelors_pct": -0.652321849399116
+  },
+  "largest_absolute_association": [
+    "median_household_income"
+  ],
+  "limitations": "Exploratory county-level associations only; no causal, individual-level, or adjusted effects. No significance claims. Null means fewer than three observations or a constant variable."
+}
