@@ -1,6 +1,6 @@
 # County data processing: Milestone 3 handoff
 
-This implements the processing work shared by Rishi in the project plan. It is **not yet an acquisition-to-analysis workflow**. No real datasets were present in the repository when this contribution was prepared. Tests create tiny synthetic fixtures in temporary directories; they are not research data, do not meet the 100-record requirement, and must not be reported as findings.
+The [run-all script](../run_all.py) now connects CDC and BLS acquisition, staging of the committed ACS exports, assessment, cleaning, integration, analysis, and visualization. The software tests use small synthetic fixtures; those fixtures are not research data or findings. See the [README](../README.md#reproducing) for the full reproduction command and the [committed outputs](../outputs/) for actual results.
 
 ## Reproduce the software checks
 
@@ -10,7 +10,7 @@ Use Python 3.10 or newer. Processing scripts require the standard library; the B
 python -m unittest discover -s tests -v
 ```
 
-Once all three source files are available, run `python scripts/acquire.py --root .`, then:
+For processing staged inputs independently, run:
 
 ```bash
 python run_processing.py --input data/staged --output outputs
@@ -48,8 +48,4 @@ Keep FIPS as five-character text. The cleaner can restore leading zeros but cann
 - **Timeliness:** Preserve reference periods and obtain release/retrieval dates in the acquisition provenance record. ACS pooling remains a limitation even when the end year matches.
 - **Consistency:** Check uniqueness, units, identifiers, and period selection. Matching strings alone do not prove geographic equivalence.
 
-Nithin and Tito's acquisition work must supply raw files, verified source metadata and permissions, and staging adapters before real-data execution. Hashes here describe the staged files received; they do not prove authenticity or replace raw-download integrity checks. Retain raw-file hashes and provenance separately. Final acceptance also requires source citations, licenses, machine-readable metadata, a full data dictionary, a visualization, and a fresh-clone run starting with acquisition. No data redistribution license is inferred from public accessibility.
-
-## Acquisition status (November 16, 2026)
-
-The [acquisition script](../scripts/acquire.py) successfully retrieved CDC PLACES MHLTH age-adjusted 2023 county estimates and the official BLS 2023 county workbook. It stored original bytes locally with SHA-256 provenance in [`data/acquisition_status.json`](../data/acquisition_status.json) and staged [`cdc.csv`](../data/staged/cdc.csv) and [`bls.csv`](../data/staged/bls.csv). The [two-source audit](../data/two_source_audit.json) checks key overlap and missing measures; a non-county CDC ID (`59`) was excluded only from staging. It cannot yet complete ACS acquisition: the Census API returns an HTML `/missing_key.html` access page rather than JSON. The script rejects this content and records `complete: false`. Do not run the three-source processing workflow or claim research findings until an official ACS source is acquired, staged, and checked. The raw CDC and BLS downloads are not committed yet; the final assignment requires accessible originals.
+The repository now contains original ACS exports, staged inputs, processed outputs, and a tested full-workflow orchestrator. The raw CDC and BLS files are downloaded during reproduction but are not committed. Their source URLs, retrieval timestamps, byte counts, and SHA-256 hashes are written in the new workspace's acquisition status file. Staged-file hashes and source provenance have different purposes; see the [README](../README.md#reproducing) for the complete sequence. Source value accuracy beyond range and format checks remains unverified.

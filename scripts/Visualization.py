@@ -2,11 +2,15 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
+import argparse
 root = Path(__file__).resolve().parent.parent
-df = pd.read_csv(root / "outputs/analysis_sample.csv",
+parser = argparse.ArgumentParser()
+parser.add_argument('--output-dir', type=Path, default=root / 'outputs')
+output_dir = parser.parse_args().output_dir
+df = pd.read_csv(output_dir / "analysis_sample.csv",
                  dtype={"fips": str})
 print("Number of counties:", len(df))
-output = root / "outputs/figures"
+output = output_dir / "figures"
 output.mkdir(parents=True, exist_ok=True)
 sns.set_theme(style="whitegrid")
 r = df["unemployment_pct"].corr(df["mental_distress_pct"])

@@ -80,7 +80,7 @@ def census(raw, staged, provenance):
     write_csv(staged / 'acs.csv', ['fips', 'period_start', 'period_end', 'median_household_income', 'bachelors_pct'], rows)
     return len(rows)
 
-def acquire(root):
+def acquire(root, sources=('cdc', 'bls', 'acs')):
     root = Path(root)
     raw, staged = root / 'data/raw', root / 'data/staged'
     if staged.exists() and any(staged.iterdir()):
@@ -88,13 +88,16 @@ def acquire(root):
     provenance, counts = {}, {}
     try:
         for name, func in [('cdc', cdc), ('bls', bls), ('acs', census)]:
+            if name not in sources:
+                continue
             counts[name] = func(raw, staged, provenance)
     finally:
-        write_json(root / 'data/acquisition_status.json', {'source_files': provenance, 'staged_counts': counts, 'complete': len(counts) == 3})
+        write_json(root / 'data/acquisition_status.json', {'source_files': provenance, 'staged_counts': counts, 'complete': set(counts) == set(sources)})
     return counts
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--root', default='.')
+    p.add_argument('--sources', nargs='+', choices=['cdc', 'bls', 'acs'], default=['cdc', 'bls', 'acs'])
     a = p.parse_args()
-    print(acquire(a.root))
+    print(acquire(a.root, a.sources))

@@ -1,7 +1,10 @@
 import re
+import argparse
 from pathlib import Path
 from common import read_csv, write_csv
-root = Path(__file__).resolve().parent.parent
+parser = argparse.ArgumentParser()
+parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
+root = parser.parse_args().root.resolve()
 income_path = root / "data/raw/ACSST5Y2023.S1901-Data.csv"
 education_path = root / "data/raw/ACSST5Y2023.S1501-Data.csv"
 _, income_rows = read_csv(income_path)
