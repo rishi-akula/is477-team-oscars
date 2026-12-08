@@ -2,6 +2,13 @@
 
 Team Oscars course project for IS 477, Fall 2026.
 
+## Team members
+
+- Rishi Akula
+- Nithin Talasila
+- Joshua Ahrens
+- Tito Gavin
+
 ## Data Cleaning 
 
 Before integrating our three datasets, we ran a data quality assessment to identify any inconsistencies or issues that could impact our analysis. Since our datasets came from three different government agencies, there were differences in how the data was structured, formatted, and reported. We used Python to develop a reproducible cleaning process that addressed these differences and ensured that the variables being used in our analysis were consistently formatted across all three sources. The cleaning process was used in our cleaning script, with additional  functions in the common.py file.
@@ -38,13 +45,6 @@ While our findings provide insight into the relationships between socioeconomic 
 *Figure 1. Relationship between unemployment and adult mental distress across 2,953 U.S. counties (r = 0.397).*
 
 [Visualization Script](scripts/Visualization.py)
-
-## Team members
-
-- Rishi Akula
-- Nithin Talasila
-- Joshua Ahrens
-- Tito Gavin
 
 ## Challenges
 
