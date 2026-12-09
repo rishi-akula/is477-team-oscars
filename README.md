@@ -9,6 +9,20 @@ Team Oscars course project for IS 477, Fall 2026.
 - Joshua Ahrens
 - Tito Gavin
 
+## Summary
+
+The main focus of our project was to better understand how socioeconomic factors and adult mental distress are correlated across counties in the United States. Mental health is an important issue that affects many individuals, and there are several factors that may contribute to differences in mental health outcomes across communities. We were specifically interested in how differences in employment, income, and education effect these outcomes. Since information about these factors is available through several government agencies, we wanted to combine these datasets into one single dataset that could be used to examine these relationships.
+
+The main research questions we wanted to answer were how unemployment rates, median household income, and educational attainment relate to adult mental distress at the county level and which of these three socioeconomic factors has the strongest association with mental distress. In addition to answering these research questions, an important goal of our project was to develop a reproducible process for acquiring, assessing, cleaning, and integrating data from multiple sources. We wanted to make sure that the data being used in our analysis was of sufficient quality and that others would be able to reproduce our findings.
+
+For our project, we used data from three different government agencies. We obtained estimates of frequent adult mental distress from the Centers for Disease Control and Prevention (CDC) PLACES dataset, unemployment rates from the Bureau of Labor Statistics (BLS), and information about median household income and educational attainment from the United States Census Bureau's American Community Survey (ACS). Educational attainment was measured using the percentage of adults aged 25 and older who had obtained a bachelor's degree or higher. While our goal was to focus on data from 2023, the ACS data represented five-year estimates from 2019 through 2023.
+
+Since our datasets came from different sources, there were several steps we needed to take before we could conduct our analysis. These included assessing the quality of each dataset, standardizing county FIPS codes, addressing differences in formatting, and identifying missing or invalid observations. We developed Python scripts to perform these operations and documented the results throughout the process. After integrating the three datasets, we identified 3,222 unique geographic records. Once we accounted for differences in geographic coverage and missing values, we were left with 2,953 counties that could be used in our final analysis.
+
+To answer our research questions, we calculated Pearson correlation coefficients between each socioeconomic factor and adult mental distress. Unemployment had a correlation coefficient of approximately 0.397, while median household income and educational attainment had correlation coefficients of approximately -0.670 and -0.652, respectively. Based on these results, we found that median household income had the strongest individual association with adult mental distress, followed closely by educational attainment and then unemployment.
+
+Overall, our project allowed us to gain a better understanding of both the relationships between socioeconomic factors and mental distress and the importance of data curation when working with multiple datasets. While our findings are not enough to fully explain the cause of mental distress, they do provide an explanation for how socioeconomic conditions relate to mental health. By documenting our data sources, cleaning decisions, quality assessments, and analysis methods, we were also able to create a reproducible workflow that could be used or expanded upon in the future.
+
 ## Data Profile
 
 Our project integrates three federal, county level datasets through a shared five digit county code. One dataset gives us the outcome, adult mental distress, and the other two supply socioeconomic predictors such as unemployment, median household income, and educational attainment. The datasets are the CDC PLACES county data, the Bureau of Labor Statistics Local Area Unemployment Statistics, and the Census Bureau American Community Survey 5 year estimates. They contain 2,957, 3,221, and 3,222 county rows, respectively.
@@ -77,6 +91,10 @@ While our findings provide insight into the relationships between socioeconomic 
 *Figure 1. Relationship between unemployment and adult mental distress across 2,953 U.S. counties (r = 0.397).*
 
 [Visualization Script](scripts/Visualization.py)
+
+## Future Work
+
+Throughout, this project, one of the biggest things we learned was how much work actually goes into preparing data before we can even use it for analysis. Going into the project, we knew that the three datasets would need to be cleaned and integrated, but we underestimated how much time it would take. Even though all three of our data sets came from government agencies and had information at the county level, there were still differences in the structure and format of the data.
 
 ## Challenges
 
